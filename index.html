@@ -2,7 +2,7 @@
 :root{--ink:#332b27;--muted:#776e67;--paper:#fbfaf7;--line:#e6ded5;--red:#99473d;--gold:#a27b48}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px system-ui,sans-serif}header{padding:16px 25px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;background:white}h1{font:29px Georgia,serif;margin:0}header small{letter-spacing:1px;color:var(--muted)}main{display:grid;grid-template-columns:260px minmax(0,1fr) 310px;height:calc(100dvh - 82px)}aside{padding:19px;background:white;overflow:auto}#left{border-right:1px solid var(--line)}#right{border-left:1px solid var(--line)}h2{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin:18px 0 10px}h3{font:27px Georgia,serif;margin:10px 0}button,input,select{font:inherit}button{border:1px solid var(--line);background:white;border-radius:7px;padding:8px 11px;color:var(--ink);cursor:pointer}button:hover{border-color:var(--gold)}button.active{background:#eee2d5;border-color:#bc9b74}button:disabled{opacity:.45;cursor:default}input[type=search]{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:#fcfaf7}.layer{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #f1ece7}.layer label{flex:1;cursor:pointer}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}.layer button{padding:4px 7px;font-size:11px}.row{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.viewer{position:relative;min-height:380px;background:radial-gradient(ellipse at 50% 45%,white,#f3efe9);overflow:hidden}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;touch-action:none}.toolbar{position:absolute;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:5px;pointer-events:none}.toolbar button{pointer-events:auto;font-size:12px;box-shadow:0 2px 6px #00000008}.hint{position:absolute;bottom:12px;left:15px;right:15px;font-size:11px;color:var(--muted);pointer-events:none}.status{position:absolute;top:55px;left:12px;right:12px;text-align:center;pointer-events:none;font-size:12px;color:var(--red)}#list{max-height:36vh;overflow:auto}#list button{width:100%;text-align:left;border:0;border-bottom:1px solid #f1ece7;border-radius:0;font-size:12px;padding:9px 5px}#list button.active{background:#f2e7db}p,dd{line-height:1.55}small,.muted{color:var(--muted)}dt{color:var(--red);font-weight:700;font-size:11px;letter-spacing:.8px;text-transform:uppercase;margin-top:15px}dd{margin:5px 0 0}a{color:var(--red)}.notice{font-size:12px;color:var(--muted)}#loadfiles{width:100%;font-size:11px}details{margin-top:20px}.label{font-size:10px;letter-spacing:1px;color:var(--gold);font-weight:bold}#error{position:absolute;top:40%;left:10%;right:10%;text-align:center;background:white;border:1px solid var(--line);border-radius:12px;padding:18px;line-height:1.5}#error[hidden]{display:none}@media(max-width:850px){main{grid-template-columns:205px minmax(0,1fr) 250px}aside{padding:12px}}@media(max-width:680px){header{padding:12px 15px}h1{font-size:22px}main{display:flex;flex-direction:column;height:auto}.viewer{order:0;height:65dvh;min-height:410px}#left{order:1;border:0}#right{order:2;border:0}#list{max-height:180px}.toolbar button{padding:6px 8px}#left h2{margin-top:12px}}
 
 .quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:white;border-bottom:1px solid var(--line);align-items:center}.quick button,.quick a{padding:9px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:#fff;color:var(--ink)}.quick a{color:var(--red)}#mobileSelected{font-size:12px;color:var(--red)}#startupHelp{padding:8px 12px;background:#fff8ee;font-size:12px;line-height:1.4}main{height:calc(100dvh - 135px)}.status{top:90px}#fallbackFrame{width:100%;height:78vh;border:0}#fallbackPanel{padding:8px;background:white}#fallbackPanel[hidden]{display:none}@media(max-width:680px){main{height:auto}.viewer{height:62vh;min-height:320px}.toolbar{top:8px;gap:4px}.toolbar button{min-height:34px}.status{top:95px}.quick{position:sticky;top:0;z-index:5;gap:5px}.quick button,.quick a{font-size:12px;padding:9px 7px}header small{font-size:10px}#right{order:1}#left{order:2}.hint{background:#ffffffbb;border-radius:4px;padding:4px}#error{top:32%;left:5%;right:5%;padding:12px}#list{max-height:230px}}
-</style></head><body><header><div><div class="label">ANATOMIA · BIOMECCANICA</div><h1>Atlante anatomico 3D</h1></div><small>Progetto di <strong>Stefano Albi</strong><br>VERSIONE ITALIANA 5.0 · MOBILE</small></header><noscript><p style="padding:12px">Questa anteprima non esegue JavaScript. Apri la pagina pubblicata tramite HTTPS in Safari o Chrome.</p></noscript><nav class="quick" aria-label="Strati rapidi"><button id="quickBone">Ossa</button><button id="quickMuscle">Muscoli</button><button id="quickLig">Legamenti</button><button id="quickAll">Tutti e tre</button><button id="retry3d">Riprova 3D</button><button id="fallbackBtn">Tavola 2D</button><a href="#right">Scheda</a><span id="mobileSelected"></span></nav><div id="startupHelp">Avvio leggero: viene caricato solo lo scheletro. Se l'anteprima del telefono blocca il 3D, apri la versione pubblicata in Safari o Chrome.</div><section id="fallbackPanel" hidden><button id="return3d">Torna al 3D</button><p class="notice">Modalità illustrata 2D di riserva, non un modello tridimensionale.</p><iframe title="Atlante anatomico illustrato 2D" id="fallbackFrame"></iframe></section><main><aside id="left"><h2>Strati anatomici</h2><div id="layers"></div><div class="row"><button id="all3">Muscoli + ossa + legamenti</button><button id="ligonly">Ossa + legamenti</button></div><label class="notice"><input type="checkbox" id="fascia"> Mostra fasce e aponeurosi</label><h2>Nomenclatura italiana</h2><p id="dictionaryStatus" class="notice" role="status">Collegamento al dizionario anatomico…</p><details><summary>Importa dizionario italiano</summary><p class="notice">Se il dizionario non si carica, scarica il <a href="https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/master/TA2.csv" download="TA2.csv" target="_blank" rel="noopener">file TA2.csv</a> e selezionalo qui.</p><input type="file" id="dictionaryFile" accept=".csv,text/csv"></details><h2>Cerca una struttura</h2><input id="search" type="search" placeholder="Es. crociato, deltoide, femore"><p class="notice" id="count">Caricamento…</p><div id="list"></div><details><summary>Modelli locali e crediti</summary><p class="notice">Se il caricamento online non funziona, scarica i GLB dalla <a href="https://github.com/DrMuratAltun/anatomi-simulatoru/tree/main/systems" target="_blank">sorgente dei modelli</a> e selezionali qui (iskelet.glb, kas.glb, eklem.glb).</p><input id="loadfiles" type="file" accept=".glb" multiple><p class="notice">Geometria: BodyParts3D, DBCLS (CC BY-SA 2.1 JP); Z-Anatomy (CC BY-SA 4.0). Conversione web: <a href="https://github.com/DrMuratAltun/anatomi-simulatoru" target="_blank">DrMuratAltun / Anatomi Simülatörü</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Licenza</a>. Progetto e interfaccia personalizzata: Stefano Albi. Nomenclatura italiana Z-Anatomy: Paola Perin, Daniele Cossellu, Elisa Vivado. Modelli anatomici di terze parti, non di proprietà dell'autore.</p></details></aside><section class="viewer"><div id="view"></div><div class="toolbar"><button data-v="front">Anteriore</button><button data-v="back">Posteriore</button><button data-v="left">Laterale sinistra</button><button data-v="right">Laterale destra</button><button id="zin">＋</button><button id="zout">−</button><button id="reset">Ripristina</button></div><div class="status" id="status">Connessione al motore 3D…</div><div id="error" hidden></div><div class="hint">Trascina per ruotare · rotella o due dita per ingrandire · tocca una struttura</div></section><aside id="right"><div class="label" id="type">SCHEDA ANATOMICA</div><h3 id="name">Esplora il corpo umano</h3><div id="latin" class="muted">Seleziona un muscolo, un osso o un legamento.</div><div class="row"><button id="focus" disabled>Inquadra</button><button id="isolate" disabled>Isola</button><button id="hide" disabled>Nascondi</button><button id="restore">Mostra nascosti</button></div><dl id="info"></dl><p class="notice">Le denominazioni italiane provengono dal dizionario anatomico Z-Anatomy; le voci non riconosciute sono segnalate. Le schede dettagliate sono disponibili per una selezione di strutture. Atlante didattico non validato per uso clinico.</p><a id="reference" target="_blank" hidden>Approfondisci la struttura</a></aside></main><script>
+</style></head><body><header><div><div class="label">ANATOMIA · BIOMECCANICA</div><h1>Atlante anatomico 3D</h1></div><small>Progetto di <strong>Stefano Albi</strong><br>VERSIONE ITALIANA 6.0 · NOMENCLATURA</small></header><noscript><p style="padding:12px">Questa anteprima non esegue JavaScript. Apri la pagina pubblicata tramite HTTPS in Safari o Chrome.</p></noscript><nav class="quick" aria-label="Strati rapidi"><button id="quickBone">Ossa</button><button id="quickMuscle">Muscoli</button><button id="quickLig">Legamenti</button><button id="quickAll">Tutti e tre</button><button id="retry3d">Riprova 3D</button><button id="fallbackBtn">Tavola 2D</button><a href="#right">Scheda</a><span id="mobileSelected"></span></nav><div id="startupHelp">Avvio leggero: viene caricato solo lo scheletro. Se l'anteprima del telefono blocca il 3D, apri la versione pubblicata in Safari o Chrome.</div><section id="fallbackPanel" hidden><button id="return3d">Torna al 3D</button><p class="notice">Modalità illustrata 2D di riserva, non un modello tridimensionale.</p><iframe title="Atlante anatomico illustrato 2D" id="fallbackFrame"></iframe></section><main><aside id="left"><h2>Strati anatomici</h2><div id="layers"></div><div class="row"><button id="all3">Muscoli + ossa + legamenti</button><button id="ligonly">Ossa + legamenti</button></div><label class="notice"><input type="checkbox" id="fascia"> Mostra fasce e aponeurosi</label><h2>Nomenclatura italiana</h2><p id="dictionaryStatus" class="notice" role="status">Collegamento al dizionario anatomico…</p><details><summary>Importa dizionario italiano</summary><p class="notice">Se il dizionario non si carica, scarica il <a href="https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/master/TA2.csv" download="TA2.csv" target="_blank" rel="noopener">file TA2.csv</a> e selezionalo qui.</p><input type="file" id="dictionaryFile" accept=".csv,text/csv"><p class="notice">Nomenclatura: Z-Anatomy (CC BY-SA 4.0); traduzione italiana: Paola Perin, Daniele Cossellu, Elisa Vivado.</p></details><button id="exportMissing" disabled>Esporta nomi senza traduzione (CSV)</button><h2>Cerca una struttura</h2><input id="search" type="search" placeholder="Es. crociato, deltoide, femore"><p class="notice" id="count">Caricamento…</p><div id="list"></div><details><summary>Modelli locali e crediti</summary><p class="notice">Se il caricamento online non funziona, scarica i GLB dalla <a href="https://github.com/DrMuratAltun/anatomi-simulatoru/tree/main/systems" target="_blank">sorgente dei modelli</a> e selezionali qui (iskelet.glb, kas.glb, eklem.glb).</p><input id="loadfiles" type="file" accept=".glb" multiple><p class="notice">Geometria: BodyParts3D, DBCLS (CC BY-SA 2.1 JP); Z-Anatomy (CC BY-SA 4.0). Conversione web: <a href="https://github.com/DrMuratAltun/anatomi-simulatoru" target="_blank">DrMuratAltun / Anatomi Simülatörü</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Licenza</a>. Progetto e interfaccia personalizzata: Stefano Albi. Nomenclatura italiana Z-Anatomy: Paola Perin, Daniele Cossellu, Elisa Vivado. Modelli anatomici di terze parti, non di proprietà dell'autore.</p></details></aside><section class="viewer"><div id="view"></div><div class="toolbar"><button data-v="front">Anteriore</button><button data-v="back">Posteriore</button><button data-v="left">Laterale sinistra</button><button data-v="right">Laterale destra</button><button id="zin">＋</button><button id="zout">−</button><button id="reset">Ripristina</button></div><div class="status" id="status">Connessione al motore 3D…</div><div id="error" hidden></div><div class="hint">Trascina per ruotare · rotella o due dita per ingrandire · tocca una struttura</div></section><aside id="right"><div class="label" id="type">SCHEDA ANATOMICA</div><h3 id="name">Esplora il corpo umano</h3><div id="latin" class="muted">Seleziona un muscolo, un osso o un legamento.</div><div class="row"><button id="focus" disabled>Inquadra</button><button id="isolate" disabled>Isola</button><button id="hide" disabled>Nascondi</button><button id="restore">Mostra nascosti</button></div><dl id="info"></dl><p class="notice">Le denominazioni italiane provengono dal dizionario anatomico Z-Anatomy; le voci non riconosciute sono segnalate. Le schede dettagliate sono disponibili per una selezione di strutture. Atlante didattico non validato per uso clinico.</p><a id="reference" target="_blank" hidden>Approfondisci la struttura</a></aside></main><script>
 window.MUSCLES = [
 ['deltoid','Deltoide','Deltoideus','Spalla','deltoid','Terzo laterale della clavicola, acromion e spina della scapola.','Tuberosità deltoidea dell’omero.','Abduzione; fasci anteriori: flessione e rotazione interna; posteriori: estensione e rotazione esterna.','Nervo ascellare (C5–C6).','Alzate laterali, spinte sopra la testa.'],
 ['supra','Sovraspinato','Supraspinatus','Spalla','supraspinatus','Fossa sovraspinata della scapola.','Faccetta superiore del tubercolo maggiore dell’omero.','Contribuisce all’abduzione e alla stabilità gleno-omerale.','Nervo sovrascapolare (C5–C6).','Abduzione sul piano scapolare.'],
@@ -11,7 +11,7 @@ window.MUSCLES = [
 ['subscap','Sottoscapolare','Subscapularis','Spalla','subscapularis','Fossa sottoscapolare.','Tubercolo minore dell’omero.','Rotazione interna e stabilità gleno-omerale.','Nervi sottoscapolari (C5–C6).','Rotazione interna con elastico.'],
 ['pec','Grande pettorale','Pectoralis major','Torace','pectoralis major','Metà mediale della clavicola, sterno e cartilagini costali superiori, aponeurosi dell’obliquo esterno.','Labbro laterale del solco intertubercolare dell’omero.','Adduzione e rotazione interna; flessione con il capo clavicolare.','Nervi pettorali laterale e mediale (C5–T1).','Panca piana, croci.'],
 ['serr','Dentato anteriore','Serratus anterior','Torace','serratus anterior','Superficie esterna delle prime 8–9 coste.','Faccia costale del margine mediale della scapola.','Protrazione, rotazione verso l’alto e adesione della scapola al torace.','Nervo toracico lungo (C5–C7).','Piegamenti con protrazione scapolare.'],
-['trap','Trapezio','Trapezius','Dorso','trapezius','Occipite, legamento nucale, processi spinosi C7–T12.','Terzo laterale della clavicola, acromion, spina della scapola.','Elevazione, retrazione, depressione e rotazione verso l’alto della scapola secondo i fasci.','Nervo accessorio (XI); contributi cervicali C3–C4.','Scrollate, rematore, Alzate a Y.'],
+['trap','Trapezio','Trapezius','Dorso','trapezius','Occipite, legamento nucale, processi spinosi C7–T12.','Terzo laterale della clavicola, acromion, spina della scapola.','Elevazione, retrazione, depressione e rotazione verso l’alto della scapola secondo i fasci.','Nervo accessorio (XI); contributi cervicali C3–C4.','Scrollate, rematore, alzate a Y.'],
 ['lat','Grande dorsale','Latissimus dorsi','Dorso','latissimus dorsi','Processi spinosi toracici inferiori, fascia toracolombare, cresta iliaca, coste inferiori.','Pavimento del solco intertubercolare dell’omero.','Estensione, adduzione e rotazione interna dell’omero.','Nervo toracodorsale (C6–C8).','Trazioni alla macchina, trazioni.'],
 ['rhom','Romboide maggiore','Rhomboideus major','Dorso','rhomboid major','Processi spinosi T2–T5.','Margine mediale della scapola, sotto la spina.','Retrazione e rotazione verso il basso della scapola.','Nervo dorsale della scapola (C4–C5).','Rematore.'],
 ['biceps','Bicipite brachiale','Biceps brachii','Braccio','biceps brachii','Capo lungo: tubercolo sovraglenoideo; capo breve: processo coracoideo.','Tuberosità del radio e aponeurosi bicipitale.','Supinazione dell’avambraccio e flessione del gomito.','Nervo muscolocutaneo (C5–C6).','Flessioni del gomito con manubri.'],
@@ -23,14 +23,14 @@ window.MUSCLES = [
 ['glutemed','Medio gluteo','Gluteus medius','Anca','gluteus medius','Faccia esterna dell’ileo tra le linee glutee anteriore e posteriore.','Faccia laterale del grande trocantere.','Abduzione e stabilizzazione del bacino nel monopodalico.','Nervo gluteo superiore (L4–S1).','Abduzione d’anca.'],
 ['iliopsoas','Ileopsoas','Iliopsoas','Anca','iliopsoas|psoas major|iliacus','Grande psoas: vertebre T12–L5; iliaco: fossa iliaca.','Piccolo trocantere del femore.','Flessione dell’anca.','Rami lombari e nervo femorale (L1–L3 circa).','Flessione d’anca.'],
 ['rf','Retto femorale','Rectus femoris','Coscia','rectus femoris','Spina iliaca anteriore inferiore e area sopra-acetabolare.','Patella tramite tendine quadricipitale, poi tuberosità tibiale tramite legamento patellare.','Estensione del ginocchio e flessione dell’anca.','Nervo femorale (L2–L4).','Estensioni del ginocchio alla macchina.'],
-['vl','Vasto laterale','Vastus lateralis','Coscia','vastus lateralis','Grande trocantere e labbro laterale della linea aspra.','Patella e tuberosità tibiale attraverso apparato estensore.','Estensione del ginocchio.','Nervo femorale (L2–L4).','Leg press, leg extension.'],
-['vm','Vasto mediale','Vastus medialis','Coscia','vastus medialis','Linea intertrocanterica e labbro mediale della linea aspra.','Patella e tuberosità tibiale attraverso apparato estensore.','Estensione del ginocchio.','Nervo femorale (L2–L4).','Leg press, leg extension.'],
+['vl','Vasto laterale','Vastus lateralis','Coscia','vastus lateralis','Grande trocantere e labbro laterale della linea aspra.','Patella e tuberosità tibiale attraverso apparato estensore.','Estensione del ginocchio.','Nervo femorale (L2–L4).','Pressa per le gambe, estensioni del ginocchio.'],
+['vm','Vasto mediale','Vastus medialis','Coscia','vastus medialis','Linea intertrocanterica e labbro mediale della linea aspra.','Patella e tuberosità tibiale attraverso apparato estensore.','Estensione del ginocchio.','Nervo femorale (L2–L4).','Pressa per le gambe, estensioni del ginocchio.'],
 ['bf','Bicipite femorale','Biceps femoris','Coscia','biceps femoris','Capo lungo: tuberosità ischiatica; capo breve: linea aspra e linea sopracondiloidea laterale.','Testa della fibula.','Flessione e rotazione esterna del ginocchio flesso; il capo lungo estende l’anca.','Nervo sciatico (divisioni tibiale e fibulare comune, L5–S2).','Flessioni del ginocchio alla macchina, stacco rumeno.'],
 ['semi','Semitendinoso','Semitendinosus','Coscia','semitendinosus','Tuberosità ischiatica.','Superficie mediale prossimale della tibia (zampa d’oca).','Estensione dell’anca, flessione e rotazione interna del ginocchio flesso.','Divisione tibiale dello sciatico (L5–S2).','Flessioni del ginocchio alla macchina, stacco rumeno.'],
-['add','Adduttore lungo','Adductor longus','Coscia','adductor longus','Corpo del pube, inferiormente alla cresta pubica.','Terzo medio della linea aspra.','Adduzione dell’anca.','Nervo otturatorio (L2–L4).','Adductor machine.'],
+['add','Adduttore lungo','Adductor longus','Coscia','adductor longus','Corpo del pube, inferiormente alla cresta pubica.','Terzo medio della linea aspra.','Adduzione dell’anca.','Nervo otturatorio (L2–L4).','Macchina per gli adduttori.'],
 ['gast','Gastrocnemio','Gastrocnemius','Gamba','gastrocnemius','Regioni posteriori dei condili femorali mediale e laterale.','Calcagno tramite tendine calcaneale.','Flessione plantare e contributo alla flessione del ginocchio.','Nervo tibiale (S1–S2).','Sollevamenti sui polpacci in piedi.'],
 ['soleus','Soleo','Soleus','Gamba','soleus','Testa e faccia posteriore della fibula, linea del soleo della tibia.','Calcagno tramite tendine calcaneale.','Flessione plantare; controllo posturale.','Nervo tibiale (S1–S2).','Sollevamenti sui polpacci seduto.'],
-['tib','Tibiale anteriore','Tibialis anterior','Gamba','tibialis anterior','Condilo laterale e superficie laterale superiore della tibia, membrana interossea.','Cuneiforme mediale e base del primo metatarso.','Dorsiflessione e inversione del piede.','Nervo fibulare profondo (L4–L5).','Tibialis raise.'],
+['tib','Tibiale anteriore','Tibialis anterior','Gamba','tibialis anterior','Condilo laterale e superficie laterale superiore della tibia, membrana interossea.','Cuneiforme mediale e base del primo metatarso.','Dorsiflessione e inversione del piede.','Nervo fibulare profondo (L4–L5).','Sollevamenti dell’avampiede.'],
 ['scm','Sternocleidomastoideo','Sternocleidomastoideus','Collo','sternocleidomastoid','Manubrio sternale e terzo mediale della clavicola.','Processo mastoideo e linea nucale superiore laterale.','Inclinazione omolaterale, rotazione controlaterale; azione bilaterale sul collo.','Nervo accessorio (XI), contributi C2–C3.','Controllo cervicale.']
 ].map(([id,name,latin,region,aliases,origin,insertion,action,nerve,exercise])=>({id,name,latin,region,aliases,origin,insertion,action,nerve,exercise}));
 
@@ -43,16 +43,277 @@ const norm=s=>String(s||'').toLowerCase().replace(/[_-]/g,' ').replace(/\s+/g,' 
 const bones={'femur':'Femore','tibia':'Tibia','fibula':'Fibula','humerus':'Omero','radius':'Radio','ulna':'Ulna','scapula':'Scapola','clavicle':'Clavicola','patella':'Patella','calcaneus':'Calcagno','talus':'Astragalo','sternum':'Sterno','sacrum':'Sacro','mandible':'Mandibola'};
 const dictionary=new Map(), dictionaryConflicts=new Set();
 const keyName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[_-]/g,' ').replace(/[’']/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-function keyVariants(s){const k=keyName(s);return [...new Set([k,k.replace(/^musculus /,'').replace(/ muscle$/,''),k.replace(/^muscle /,''),k.replace(/^musculi /,'').replace(/ muscles$/,'')])].filter(Boolean)}
-function addDictionary(key,italian){for(const k of keyVariants(key)){if(dictionaryConflicts.has(k))continue;const old=dictionary.get(k);if(old&&keyName(old)!==keyName(italian)){dictionary.delete(k);dictionaryConflicts.add(k)}else dictionary.set(k,italian)}}
-function parseDictionary(txt){dictionary.clear();dictionaryConflicts.clear();let rows=0;for(let line of txt.replace(/^\uFEFF/,'').split(/\r?\n/)){line=line.trim().replace(/^"|"$/g,'');const c=line.split(';').map(x=>x.trim().replace(/^"|"$/g,''));if(c.length<7||!/^\d+$/.test(c[0])||!c[6]||c[6]==='-'||c[6]==='?')continue;rows++;for(const a of [c[1],c[2],c[6]])addDictionary(a,c[6]);}if(rows<100)throw Error('Dizionario non valido');return rows;}
+function keyVariants(s){const k=keyName(s);return [...new Set([k,k.replace(/^musculus /,'').replace(/ muscle$/,''),k.replace(/^muscle /,''),k.replace(/^musculi /,'').replace(/ muscles$/,''),k.replace(/^muscle of /,''),k.replace(/^m /,'').replace(/^(?:arteria|vena|nervus|ligamentum) /,m=>m),k.replace(/\b(?:fibularis|peroneus)\b/g,'fibularis')])].filter(Boolean)}
+const manualNames=Object.fromEntries(`
+Skull|Cranio
+Cranium|Cranio
+Frontal bone|Osso frontale
+Parietal bone|Osso parietale
+Temporal bone|Osso temporale
+Occipital bone|Osso occipitale
+Sphenoid bone|Sfenoide
+Ethmoid bone|Etmoide
+Zygomatic bone|Osso zigomatico
+Nasal bone|Osso nasale
+Lacrimal bone|Osso lacrimale
+Palatine bone|Osso palatino
+Inferior nasal concha|Conca nasale inferiore
+Maxilla|Mascella
+Vomer|Vomere
+Hyoid bone|Osso ioide
+Malleus|Martello
+Incus|Incudine
+Stapes|Staffa
+Atlas|Atlante
+Axis|Epistrofeo
+Coccyx|Coccige
+Hip bone|Osso dell'anca
+Ilium|Ileo
+Ischium|Ischio
+Pubis|Pube
+Scaphoid|Scafoide
+Lunate|Semilunare
+Triquetrum|Piramidale
+Pisiform|Pisiforme
+Trapezium|Trapezio (osso)
+Trapezoid|Trapezoide
+Capitate|Capitato
+Hamate|Uncinato
+Navicular|Navicolare
+Cuboid|Cuboide
+Medial cuneiform|Cuneiforme mediale
+Intermediate cuneiform|Cuneiforme intermedio
+Lateral cuneiform|Cuneiforme laterale
+Rib|Costa
+Costal cartilage|Cartilagine costale
+Acromion|Acromion
+Coracoid process|Processo coracoideo
+Greater trochanter|Grande trocantere
+Lesser trochanter|Piccolo trocantere
+Olecranon|Olecrano
+Deltoid|Deltoide
+Pectoralis minor|Piccolo pettorale
+Teres major|Grande rotondo
+Rhomboid minor|Romboide minore
+Levator scapulae|Elevatore della scapola
+Brachioradialis|Brachioradiale
+Coracobrachialis|Coracobrachiale
+Anconeus|Anconeo
+Pronator teres|Pronatore rotondo
+Pronator quadratus|Pronatore quadrato
+Supinator|Supinatore
+Palmaris longus|Palmare lungo
+Palmaris brevis|Palmare breve
+Flexor carpi radialis|Flessore radiale del carpo
+Flexor carpi ulnaris|Flessore ulnare del carpo
+Flexor digitorum superficialis|Flessore superficiale delle dita
+Flexor digitorum profundus|Flessore profondo delle dita
+Flexor pollicis longus|Flessore lungo del pollice
+Extensor carpi radialis longus|Estensore radiale lungo del carpo
+Extensor carpi radialis brevis|Estensore radiale breve del carpo
+Extensor carpi ulnaris|Estensore ulnare del carpo
+Extensor digitorum|Estensore delle dita
+Extensor indicis|Estensore dell'indice
+Extensor digiti minimi|Estensore del mignolo
+Extensor pollicis longus|Estensore lungo del pollice
+Extensor pollicis brevis|Estensore breve del pollice
+Abductor pollicis longus|Abduttore lungo del pollice
+Abductor pollicis brevis|Abduttore breve del pollice
+Adductor pollicis|Adduttore del pollice
+Opponens pollicis|Opponente del pollice
+Flexor pollicis brevis|Flessore breve del pollice
+Diaphragm|Diaframma
+Transversus abdominis|Trasverso dell'addome
+Internal oblique|Obliquo interno
+Quadratus lumborum|Quadrato dei lombi
+Erector spinae|Erettore della colonna
+Multifidus|Multifido
+Longissimus|Lunghissimo
+Iliocostalis|Ileocostale
+Spinalis|Spinale
+Splenius capitis|Splenio della testa
+Splenius cervicis|Splenio del collo
+Semispinalis capitis|Semispinale della testa
+Semispinalis cervicis|Semispinale del collo
+Anterior scalene|Scaleno anteriore
+Middle scalene|Scaleno medio
+Posterior scalene|Scaleno posteriore
+Gluteus minimus|Piccolo gluteo
+Tensor fasciae latae|Tensore della fascia lata
+Psoas major|Grande psoas
+Psoas minor|Piccolo psoas
+Iliacus|Iliaco
+Piriformis|Piriforme
+Obturator internus|Otturatore interno
+Obturator externus|Otturatore esterno
+Superior gemellus|Gemello superiore
+Inferior gemellus|Gemello inferiore
+Quadratus femoris|Quadrato del femore
+Sartorius|Sartorio
+Gracilis|Gracile
+Pectineus|Pettineo
+Adductor brevis|Adduttore breve
+Adductor magnus|Grande adduttore
+Vastus intermedius|Vasto intermedio
+Semimembranosus|Semimembranoso
+Popliteus|Popliteo
+Plantaris|Plantare
+Tibialis posterior|Tibiale posteriore
+Fibularis longus|Peroniero lungo
+Fibularis brevis|Peroniero breve
+Fibularis tertius|Peroniero terzo
+Peroneus longus|Peroniero lungo
+Peroneus brevis|Peroniero breve
+Peroneus tertius|Peroniero terzo
+Flexor hallucis longus|Flessore lungo dell'alluce
+Flexor digitorum longus|Flessore lungo delle dita del piede
+Extensor hallucis longus|Estensore lungo dell'alluce
+Extensor hallucis brevis|Estensore breve dell'alluce
+Extensor digitorum longus|Estensore lungo delle dita del piede
+Extensor digitorum brevis|Estensore breve delle dita del piede
+Calcaneal tendon|Tendine calcaneale (di Achille)
+Achilles tendon|Tendine di Achille
+Iliotibial tract|Tratto ileotibiale
+Plantar aponeurosis|Aponeurosi plantare
+Thoracolumbar fascia|Fascia toracolombare
+Fascia lata|Fascia lata
+Medial meniscus|Menisco mediale
+Lateral meniscus|Menisco laterale
+Joint capsule|Capsula articolare
+Articular capsule|Capsula articolare
+Articular disc|Disco articolare
+Intervertebral disc|Disco intervertebrale
+Anterior longitudinal ligament|Legamento longitudinale anteriore
+Posterior longitudinal ligament|Legamento longitudinale posteriore
+Ligamentum flavum|Legamento giallo
+Ligamenta flava|Legamenti gialli
+Supraspinous ligament|Legamento sovraspinoso
+Interspinous ligament|Legamento interspinoso
+Intertransverse ligament|Legamento intertrasversario
+Nuchal ligament|Legamento nucale
+Acromioclavicular ligament|Legamento acromioclavicolare
+Coracoclavicular ligament|Legamento coracoclavicolare
+Conoid ligament|Legamento conoide
+Trapezoid ligament|Legamento trapezoide
+Superior glenohumeral ligament|Legamento gleno-omerale superiore
+Middle glenohumeral ligament|Legamento gleno-omerale medio
+Inferior glenohumeral ligament|Legamento gleno-omerale inferiore
+Annular ligament of radius|Legamento anulare del radio
+Radial collateral ligament|Legamento collaterale radiale
+Ulnar collateral ligament|Legamento collaterale ulnare
+Sacrotuberous ligament|Legamento sacrotuberoso
+Sacrospinous ligament|Legamento sacrospinoso
+Iliolumbar ligament|Legamento ileolombare
+Anterior sacroiliac ligament|Legamento sacroiliaco anteriore
+Posterior sacroiliac ligament|Legamento sacroiliaco posteriore
+Interosseous sacroiliac ligament|Legamento sacroiliaco interosseo
+Ligament of head of femur|Legamento della testa del femore
+Transverse acetabular ligament|Legamento trasverso dell'acetabolo
+Oblique popliteal ligament|Legamento popliteo obliquo
+Arcuate popliteal ligament|Legamento popliteo arcuato
+Medial patellofemoral ligament|Legamento femoro-rotuleo mediale
+Lateral patellofemoral ligament|Legamento femoro-rotuleo laterale
+Transverse ligament of knee|Legamento trasverso del ginocchio
+Anterior meniscofemoral ligament|Legamento meniscofemorale anteriore
+Posterior meniscofemoral ligament|Legamento meniscofemorale posteriore
+Anterior tibiofibular ligament|Legamento tibiofibulare anteriore
+Posterior tibiofibular ligament|Legamento tibiofibulare posteriore
+Deltoid ligament|Legamento deltoideo
+Long plantar ligament|Legamento plantare lungo
+Plantar calcaneonavicular ligament|Legamento calcaneonavicolare plantare
+Bifurcate ligament|Legamento biforcato
+Glenoid labrum|Labbro glenoideo
+Acetabular labrum|Labbro acetabolare
+Pubic symphysis|Sinfisi pubica
+Brain|Encefalo
+Cerebellum|Cervelletto
+Spinal cord|Midollo spinale
+Sciatic nerve|Nervo sciatico
+Femoral nerve|Nervo femorale
+Obturator nerve|Nervo otturatorio
+Tibial nerve|Nervo tibiale
+Common fibular nerve|Nervo fibulare comune
+Deep fibular nerve|Nervo fibulare profondo
+Superficial fibular nerve|Nervo fibulare superficiale
+Median nerve|Nervo mediano
+Ulnar nerve|Nervo ulnare
+Radial nerve|Nervo radiale
+Axillary nerve|Nervo ascellare
+Musculocutaneous nerve|Nervo muscolocutaneo
+Suprascapular nerve|Nervo sovrascapolare
+Vagus nerve|Nervo vago
+Phrenic nerve|Nervo frenico
+Brachial plexus|Plesso brachiale
+Lumbar plexus|Plesso lombare
+Sacral plexus|Plesso sacrale
+Heart|Cuore
+Lung|Polmone
+Liver|Fegato
+Stomach|Stomaco
+Pancreas|Pancreas
+Spleen|Milza
+Kidney|Rene
+Adrenal gland|Ghiandola surrenale
+Gallbladder|Colecisti
+Esophagus|Esofago
+Oesophagus|Esofago
+Trachea|Trachea
+Duodenum|Duodeno
+Jejunum|Digiuno
+Ileum|Ileo (intestino)
+Cecum|Cieco
+Caecum|Cieco
+Appendix|Appendice
+Ascending colon|Colon ascendente
+Transverse colon|Colon trasverso
+Descending colon|Colon discendente
+Sigmoid colon|Colon sigmoideo
+Rectum|Retto
+Urinary bladder|Vescica urinaria
+Ureter|Uretere
+Urethra|Uretra
+Prostate|Prostata
+Testis|Testicolo
+Epididymis|Epididimo
+Thyroid gland|Ghiandola tiroide
+Aorta|Aorta
+Ascending aorta|Aorta ascendente
+Aortic arch|Arco aortico
+Abdominal aorta|Aorta addominale
+Superior vena cava|Vena cava superiore
+Inferior vena cava|Vena cava inferiore
+Femoral artery|Arteria femorale
+Femoral vein|Vena femorale
+Radial artery|Arteria radiale
+Ulnar artery|Arteria ulnare
+Brachial artery|Arteria brachiale
+Popliteal artery|Arteria poplitea
+Common carotid artery|Arteria carotide comune
+Internal carotid artery|Arteria carotide interna
+External carotid artery|Arteria carotide esterna
+Internal jugular vein|Vena giugulare interna
+External jugular vein|Vena giugulare esterna
+Great saphenous vein|Grande vena safena
+Small saphenous vein|Piccola vena safena
+Thymus|Timo
+Palatine tonsil|Tonsilla palatina
+Lymph node|Linfonodo
+`.trim().split('\n').map(l=>l.split('|')).map(([a,b])=>[keyName(a),b]));
+
+// The TA2 file wraps each semicolon-separated row in quotes and includes extended IDs (*1 etc.).
+const exactDictionary=new Map(), exactConflicts=new Set();
+function put(map,conf,k,v){if(!k||conf.has(k))return;const old=map.get(k);if(old&&keyName(old)!==keyName(v)){map.delete(k);conf.add(k);}else map.set(k,v);}
+function addDictionary(key,italian){const k=keyName(key);put(exactDictionary,exactConflicts,k,italian);for(const v of keyVariants(key))put(dictionary,dictionaryConflicts,v,italian);}
+function parseDictionary(txt){const parsed=[];let columns={id:0,en:1,la:2,it:6};for(let line of txt.replace(/^\uFEFF/,'').split(/\r?\n/)){line=line.trim().replace(/^"|"$/g,'');const c=line.split(';').map(x=>x.trim().replace(/^"|"$/g,''));if(c[0]==='TA2ID'){columns={id:c.indexOf('TA2ID'),en:c.indexOf('English'),la:c.indexOf('Latin'),it:c.indexOf('Italiano')};continue;}if(columns.it<0)continue;const it=c[columns.it];if(!/^\d+(?:\*\d+)*$/.test(c[columns.id]||'')||!it||/^[-?]+$/.test(it))continue;parsed.push([c[columns.en],c[columns.la],it]);}if(parsed.length<100)throw Error('Dizionario non valido');dictionary.clear();dictionaryConflicts.clear();exactDictionary.clear();exactConflicts.clear();for(const [en,la,it] of parsed){for(const k of [en,la,it]){if(!k)continue;addDictionary(k,it);for(const m of k.matchAll(/\(([^()]+)\)/g)){const alias=m[1].trim();if(alias.includes(' ')&&!/^(?:part|region|male|female|bone|muscle|nerve|artery|vein|ligament|of)\b/i.test(alias))addDictionary(alias,it);}const clean=k.replace(/\s*\([^()]*\)\s*/g,' ').trim();if(clean!==k&&clean.includes(' '))addDictionary(clean,it);}}return parsed.length;}
 let dictRows=0;
-function dictLookup(s){for(const k of keyVariants(s)){const hit=dictionary.get(k);if(hit)return hit;}return null;}
-function titleFor(raw,s){let base=String(raw).trim();const sideMatch=base.match(/\.(ol|or|l|r)(?=\.|$)/i);const side=sideMatch?(/l$/i.test(sideMatch[1])?' · lato sinistro':' · lato destro'):'';base=base.replace(/\.(?:ol|or|l|r|t|s|st|g|j)(?=\.|$)/gi,'').replace(/\.\d{3}$/,'').trim();const n=keyName(base);const card=s.id==='kas'?window.MUSCLES.find(x=>[...x.aliases.split('|'),x.latin,x.name].some(a=>keyVariants(a).some(k=>keyVariants(n).includes(k)))):null;const lig=s.id==='eklem'?ligs.find(x=>x[0].split('|').some(a=>n===keyName(a)||n===keyName(a)+' ligament')):null;const direct=dictLookup(base);const local=card?.name||lig?.[1]||(s.id==='iskelet'?bones[n]:null);const name=direct||local;const fallback={'iskelet':'Struttura ossea','kas':'Struttura muscolare o tendinea','eklem':'Struttura articolare o legamentosa','sinir':'Struttura nervosa','dolasim':'Struttura vascolare','ic-organlar':'Struttura viscerale','lenf':'Struttura linfatica'}[s.id]||'Struttura anatomica';return {name:(name||fallback+' — nome da verificare')+side,raw,card,lig,translated:!!name};}
-function dictionaryReport(){const all=systems.flatMap(s=>s.parts), known=all.filter(p=>p.userData.translated).length;document.getElementById('dictionaryStatus').textContent=(dictRows?`Dizionario collegato: ${dictRows.toLocaleString('it-IT')} voci.`:'Dizionario non collegato: disponibili le traduzioni integrate.')+(all.length?` Nomi italiani riconosciuti: ${known}/${all.length}.`:'');}
+function dictLookup(s){const exact=exactDictionary.get(keyName(s));if(exact)return exact;for(const k of keyVariants(s)){const hit=dictionary.get(k);if(hit)return hit;}return null;}
+function localLookup(s,sys){for(const k of keyVariants(s)){if(sys.id==='kas'&&['trapezium','trapezoid'].includes(k))continue;const hit=manualNames[k]|| (sys.id==='iskelet'?bones[k]:null);if(hit)return hit;}return null;}
+function titleFor(raw,s){let base=String(raw).trim();let side='';base=base.replace(/\.\d{3}$/,'');const sideMatch=base.match(/\.(ol|or|l|r)(?=\.|$)/i);if(sideMatch)side=/l$/i.test(sideMatch[1])?' · lato sinistro':' · lato destro';base=base.replace(/\.(?:ol|or|l|r|t|s|st|g|j)(?=\.|$)/gi,'').replace(/\.\d{3}$/,'').replace(/^\((.*)\)$/,'$1').replace(/['’]+$/,'').trim();const n=keyName(base);const card=s.id==='kas'?window.MUSCLES.find(x=>[...x.aliases.split('|'),x.latin,x.name].some(a=>keyVariants(a).some(k=>keyVariants(n).includes(k)))):null;const lig=s.id==='eklem'?ligs.find(x=>x[0].split('|').some(a=>n===keyName(a)||n===keyName(a)+' ligament')):null;let name=dictLookup(base)||card?.name||lig?.[1]||localLookup(base,s);if(!name){let m=base.match(/^(?:tendon of (?:the )?|tendo (?:musculi )?)(.+)$/i);if(m){let hit=dictLookup(m[1])||localLookup(m[1],s)||window.MUSCLES.find(x=>[x.name,x.latin,...x.aliases.split('|')].some(a=>keyName(a)===keyName(m[1])))?.name;if(hit)name='Tendine del muscolo '+hit.toLocaleLowerCase('it-IT');} }if(!name&&s.id==='iskelet'){let m=base.match(/^(?:vertebra\s+)?([CTL])\s*(\d{1,2})(?: vertebra)?$/i);if(m){const k=m[1].toUpperCase(), num=+m[2];if(num>=1&&num<=({C:7,T:12,L:5}[k]))name='Vertebra '+({C:'cervicale',T:'toracica',L:'lombare'}[k])+' '+num;}let r=base.match(/^(?:rib\s*(\d+)|(\d+)(?:st|nd|rd|th)?\s+rib)$/i);if(r&&+(r[1]||r[2])>=1&&+(r[1]||r[2])<=12)name='Costa '+(r[1]||r[2]);}return {name:(name||base||'Elemento senza etichetta nel modello')+side,raw,card,lig,translated:!!name};}
+function dictionaryReport(){const all=systems.flatMap(s=>s.parts), known=all.filter(p=>p.userData.translated).length;document.getElementById('dictionaryStatus').textContent=(dictRows?`Dizionario italiano: ${dictRows.toLocaleString('it-IT')} voci.`:'Dizionario completo non ancora disponibile; traduzioni locali attive.')+(all.length?` Nomi italiani riconosciuti: ${known}/${all.length}.`:'');$('exportMissing').disabled=!all.some(p=>!p.userData.translated);}
 function applyDictionary(txt){dictRows=parseDictionary(txt);for(const s of systems)for(const p of s.parts)Object.assign(p.userData,titleFor(p.userData.raw,s));dictionaryReport();if(selected)select(selected);else list();}
 function timeoutSignal(ms){const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal;}
-async function fetchDictionary(){for(const url of ['https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/master/TA2.csv','https://cdn.jsdelivr.net/gh/Z-Anatomy/Models-of-human-anatomy@master/TA2.csv']){try{const r=await fetch(url,{signal:timeoutSignal(12000)});if(!r.ok)throw Error();applyDictionary(await r.text());return;}catch(e){console.warn('Dizionario non raggiungibile',e);}}dictionaryReport();}
+async function fetchDictionary(){try{const cached=localStorage.getItem('atlasTA2v6');if(cached)applyDictionary(cached);}catch(e){}const urls=['./TA2.csv','https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/master/TA2.csv','https://cdn.jsdelivr.net/gh/Z-Anatomy/Models-of-human-anatomy@master/TA2.csv','https://fastly.jsdelivr.net/gh/Z-Anatomy/Models-of-human-anatomy@master/TA2.csv'];const requests=urls.map(async url=>{const r=await fetch(url,{signal:timeoutSignal(15000)});if(!r.ok)throw Error('HTTP '+r.status);const txt=await r.text();if(!txt.includes('TA2ID;English;Latin')||txt.length<10000)throw Error('Formato inatteso');return txt;});try{const txt=await Promise.any(requests);applyDictionary(txt);try{localStorage.setItem('atlasTA2v6',txt);}catch(e){}}catch(e){dictionaryReport();}}
+$('exportMissing').onclick=()=>{const missing=systems.flatMap(s=>s.parts.filter(p=>!p.userData.translated).map(p=>[s.name,p.userData.raw]));const lines=[['Sistema','Nome originale'],...missing].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');const blob=new Blob(['\uFEFF'+lines],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Nomi_anatomici_mancanti.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
 let scene,camera,renderer,orbit;try{renderer=new T.WebGLRenderer({antialias:!mobile,powerPreference:'low-power',alpha:false});}catch(e){$('error').hidden=false;$('error').textContent='Il dispositivo non supporta il motore grafico 3D.';throw e;}const view=$('view');view.append(renderer.domElement);renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1:1.5));renderer.setClearColor(0xfaf8f4);renderer.outputColorSpace=T.SRGBColorSpace;scene=new T.Scene();camera=new T.PerspectiveCamera(36,1,.005,100);orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=false;orbit.minDistance=.05;orbit.maxDistance=30;scene.add(new T.HemisphereLight(0xfffaf3,0x9e8f83,2));for(const [x,y,z,p] of [[3,5,5,2],[-4,2,3,1],[0,2,-5,1.5]]){const l=new T.DirectionalLight(0xfff7ee,p);l.position.set(x,y,z);scene.add(l);}const root=new T.Group();scene.add(root);let renderQueued=false;function draw(){if(renderQueued)return;renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;renderer.render(scene,camera);});}orbit.addEventListener('change',draw);renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();$('error').hidden=false;$('error').textContent='Memoria grafica insufficiente. Ricarica la pagina e attiva un solo strato, oppure usa la tavola 2D.';});renderer.domElement.addEventListener('webglcontextrestored',()=>{status();draw();});const loader=new GLTFLoader();let normalized=false,selected=null,isolated=false;const hidden=new Set();let pending=0;let failure=[];
 function setView(v='front'){let d=Math.max(6,5.5/Math.max(.5,camera.aspect));camera.position.set(...({front:[0,0,d],back:[0,0,-d],left:[-d,0,0],right:[d,0,0]}[v]));orbit.target.set(0,0,0);orbit.update();}function resize(){const b=view.getBoundingClientRect();camera.aspect=b.width/Math.max(1,b.height);camera.updateProjectionMatrix();renderer.setSize(b.width,Math.max(1,b.height));draw();}if(window.ResizeObserver)new ResizeObserver(resize).observe(view);else window.addEventListener('resize',resize);resize();setView();
 const base='https://drmurataltun.github.io/anatomi-simulatoru/systems/';const rawbase='https://raw.githubusercontent.com/DrMuratAltun/anatomi-simulatoru/main/systems/';
@@ -72,11 +333,11 @@ function refreshLayers(){const el=$('layers');el.replaceChildren();for(const s o
 async function preset(ids){isolated=false;hidden.clear();systems.forEach(s=>s.on=ids.includes(s.id));update();for(const s of systems.filter(s=>s.on))await load(s);}
 function update(){for(const s of systems)for(const p of s.parts){p.visible=s.on&&!hidden.has(p)&&(!isolated||p===selected)&&(!p.userData.cover||$('fascia').checked||p===selected);}for(const s of systems)refreshBatch(s);draw();$('isolate').classList.toggle('active',isolated);refreshLayers();list();dictionaryReport();}
 function list(){const q=norm($('search').value);let items=systems.flatMap(s=>s.parts).filter(p=>(q||p.userData.sys.on)&&norm(p.userData.name+' '+p.userData.raw).includes(q));$('count').textContent=items.length+' strutture trovate'+(items.length>150?' · prime 150':'');$('list').replaceChildren();for(const p of items.slice(0,150)){const b=document.createElement('button');b.textContent=p.userData.name;b.classList.toggle('active',p===selected);b.onclick=()=>{select(p);focus();};$('list').append(b);}}
-function select(p){selected=p;isolated=false;if(p){p.userData.sys.on=true;hidden.delete(p);const u=p.userData;$('type').textContent=u.sys.name.toUpperCase();$('name').textContent=u.name;$('latin').textContent=u.translated?'Denominazione anatomica italiana':'Denominazione italiana non ancora identificata';$('info').replaceChildren();const fields=u.card?[['Origine',u.card.origin],['Inserzione',u.card.insertion],['Azione',u.card.action],['Innervazione',u.card.nerve],['Esercizi',u.card.exercise]]:u.lig?[['Attacco 1',u.lig[2]],['Attacco 2',u.lig[3]],['Funzione',u.lig[4]]]:[['Scheda','Origine, inserzione e funzione dettagliate non ancora disponibili per questa struttura.']];for(const [k,v] of fields){let dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;$('info').append(dt,dd);}$('reference').hidden=false;$('reference').href='https://it.wikipedia.org/wiki/Speciale:Ricerca?search='+encodeURIComponent(u.translated?u.name.split(' · ')[0]:u.raw.replace(/\.(l|r)$/i,''));}for(const id of ['focus','isolate','hide'])$(id).disabled=!p;update();}
+function select(p){selected=p;isolated=false;if(p){p.userData.sys.on=true;hidden.delete(p);const u=p.userData;$('type').textContent=u.sys.name.toUpperCase();$('name').textContent=u.name;$('mobileSelected').textContent=u.name;$('latin').textContent=u.translated?'Denominazione anatomica italiana':'Denominazione originale del modello · traduzione italiana non disponibile';$('info').replaceChildren();const fields=u.card?[['Origine',u.card.origin],['Inserzione',u.card.insertion],['Azione',u.card.action],['Innervazione',u.card.nerve],['Esercizi',u.card.exercise]]:u.lig?[['Attacco 1',u.lig[2]],['Attacco 2',u.lig[3]],['Funzione',u.lig[4]]]:[['Scheda','Origine, inserzione e funzione dettagliate non ancora disponibili per questa struttura.']];for(const [k,v] of fields){let dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;$('info').append(dt,dd);}$('reference').hidden=false;$('reference').href='https://it.wikipedia.org/wiki/Speciale:Ricerca?search='+encodeURIComponent(u.translated?u.name.split(' · ')[0]:u.raw.replace(/\.(l|r)$/i,''));}for(const id of ['focus','isolate','hide'])$(id).disabled=!p;update();}
 function focus(){if(!selected)return;root.updateMatrixWorld(true);const b=selected.geometry.boundingBox.clone().applyMatrix4(root.matrixWorld),c=b.getCenter(new T.Vector3()),s=b.getSize(new T.Vector3()),d=Math.max(.35,s.length()*2.2);const dir=camera.position.clone().sub(orbit.target).normalize();orbit.target.copy(c);camera.position.copy(c).addScaledVector(dir,d);orbit.update();}
 $('quickBone').onclick=()=>preset(['iskelet']);$('quickMuscle').onclick=()=>preset(['iskelet','kas']);$('quickLig').onclick=()=>preset(['iskelet','eklem']);$('quickAll').onclick=()=>preset(['iskelet','kas','eklem']);$('retry3d').onclick=async()=>{for(const s of systems.filter(s=>s.on))await load(s);};$('search').oninput=list;$('fascia').onchange=update;$('all3').onclick=()=>preset(['iskelet','kas','eklem']);$('ligonly').onclick=()=>preset(['iskelet','eklem']);$('focus').onclick=focus;$('isolate').onclick=()=>{isolated=!isolated;update();};$('hide').onclick=()=>{if(selected)hidden.add(selected);isolated=false;update();};$('restore').onclick=()=>{hidden.clear();isolated=false;update();};$('reset').onclick=()=>{hidden.clear();select(null);$('name').textContent='Esplora il corpo umano';$('latin').textContent='Seleziona una struttura.';$('info').replaceChildren();$('reference').hidden=true;setView();};document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));$('zin').onclick=()=>{camera.position.sub(orbit.target).multiplyScalar(.8).add(orbit.target);orbit.update();};$('zout').onclick=()=>{camera.position.sub(orbit.target).multiplyScalar(1.25).add(orbit.target);orbit.update();};$('loadfiles').onchange=async e=>{for(const f of e.target.files){let s=systems.find(s=>f.name.toLowerCase().includes(s.id));if(!s){alert('Nome non riconosciuto: '+f.name);continue;}let url=URL.createObjectURL(f);s.on=true;await load(s,url);URL.revokeObjectURL(url);}};
 let down;const ray=new T.Raycaster();renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6){down=null;return;}down=null;let b=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1),camera);const hit=ray.intersectObjects(systems.map(s=>s.batch).filter(p=>p&&p.visible),false)[0];if(hit&&hit.face){const s=hit.object.userData.system;const part=s.parts[s.owners[hit.face.a]];if(part){select(part);if(mobile)$('mobileSelected').textContent=part.userData.name;}}});draw();refreshLayers();list();
-$('dictionaryFile').onchange=async e=>{try{if(e.target.files[0])applyDictionary(await e.target.files[0].text());}catch(err){alert('Il file selezionato non è un dizionario anatomico valido.');}};
+$('dictionaryFile').onchange=async e=>{try{if(e.target.files[0]){const txt=await e.target.files[0].text();applyDictionary(txt);try{localStorage.setItem('atlasTA2v6',txt);}catch(e){}}}catch(err){alert('Il file selezionato non è un dizionario anatomico valido.');}};
 fetchDictionary();
 await load(systems[0]);
 </script></body></html>
