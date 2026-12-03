@@ -1,0 +1,9 @@
+ATLANTE 3D — Stefano Albi — prototipo 0.1
+
+Per provare: estrarre lo ZIP e pubblicare i tre file index.html, app.js, data.js nella stessa cartella di un sito HTTPS (per esempio GitHub Pages). Aprire index.html dal sito, non dal visualizzatore file di iPhone. Da PC è possibile usare un server locale: python -m http.server 8000, quindi http://localhost:8000.
+
+Il progetto carica Three.js tramite CDN e tenta di caricare il modello GLB di hpfrei, derivato da Z-Anatomy. È necessaria una connessione. Se il GLB remoto non è raggiungibile, compare un modello 3D schematico originale, non anatomicamente in scala. È possibile scaricare body.glb dal repository https://github.com/hpfrei/body-anatomy-3d-viewer e selezionarlo nel campo GLB locale. Il caricamento remoto e il rendering su iPhone non sono stati verificati in questa sessione.
+
+28 schede introduttive in italiano. Gli attacchi colorati sono solo estremi approssimativi del modello schematico: non usare per identificare precise superfici di origine/inserzione; il modello dettagliato non ha ancora marker anatomici validati. Prima di pubblicazione commerciale revisionare le schede e verificare tutte le licenze e attribuzioni upstream. Nessuna animazione biomeccanica ancora implementata.
+
+Attribuzione: modello dettagliato hpfrei / Body Anatomy 3D Viewer https://github.com/hpfrei/body-anatomy-3d-viewer (CC BY-SA 4.0), derivato da Z-Anatomy https://www.z-anatomy.com/ e BodyParts3D © The Database Center for Life Science. Licenza: https://creativecommons.org/licenses/by-sa/4.0/ . I modelli derivati devono rispettare le condizioni di condivisione della licenza. Il nome Stefano Albi indica il progetto didattico, non la paternità del modello di terzi.
